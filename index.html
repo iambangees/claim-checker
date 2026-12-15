@@ -14,6 +14,37 @@
   :root { --bg:#12100e; --card:#1d1a16; --line:#35302a; --text:#f3efe8; --muted:#aaa294; --amber:#ffb454; --red:#ff6b5e; --yellow:#ffd23e; --green:#5ec86e; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; background: radial-gradient(560px 340px at 12% -4%, rgba(255,180,84,.16), transparent 65%), radial-gradient(520px 360px at 96% 6%, rgba(255,107,94,.10), transparent 65%), radial-gradient(700px 500px at 50% 115%, rgba(255,210,62,.07), transparent 65%); }
+  .wrap { position:relative; }
+  .ic { flex:none; vertical-align:-4px; }
+  .brand { display:flex; gap:14px; align-items:center; }
+  .brand-tile { width:56px; height:56px; border-radius:16px; display:grid; place-items:center; color:#1d1405; background:linear-gradient(140deg,#ffd23e,#ffb454 55%,#ff8a5e); box-shadow:0 10px 28px rgba(255,180,84,.35), inset 0 1px 0 rgba(255,255,255,.55); }
+  h1 { background:linear-gradient(92deg,#fff7e8,#ffd9a0 60%,#ffb454); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card { background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--card); box-shadow:0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); animation:rise .55s ease both; }
+  .card:nth-of-type(2){animation-delay:.06s}.card:nth-of-type(3){animation-delay:.12s}
+  @keyframes rise { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+  .step-head { display:flex; gap:11px; align-items:center; margin-bottom:6px; }
+  .step-tile { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; color:var(--amber); background:rgba(255,180,84,.12); border:1px solid rgba(255,180,84,.35); }
+  .step-head h2 { margin:0; }
+  button { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(140deg,#ffd23e,#ffb454); box-shadow:0 8px 22px rgba(255,180,84,.28); transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  button:hover { transform:translateY(-1px); box-shadow:0 12px 26px rgba(255,180,84,.36); }
+  button:active { transform:translateY(0) scale(.98); }
+  button.ghost { box-shadow:none; } button.ghost:hover { border-color:var(--amber); color:var(--amber); }
+  button:focus-visible, .flag:focus-within, a:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+  .flag { transition:border-color .15s ease, background .15s ease, transform .15s ease; }
+  .flag:hover { border-color:#57493a; transform:translateX(2px); }
+  .group-head { display:flex; gap:9px; align-items:center; }
+  .group-tile { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; }
+  .g-stop{color:#ff8a7e;background:rgba(255,107,94,.13);border:1px solid rgba(255,107,94,.4)}
+  .g-cost{color:#ffcf87;background:rgba(255,180,84,.12);border:1px solid rgba(255,180,84,.38)}
+  .g-token{color:#ffd23e;background:rgba(255,210,62,.10);border:1px solid rgba(255,210,62,.36)}
+  .g-trust{color:#9fd8ff;background:rgba(110,190,255,.11);border:1px solid rgba(110,190,255,.36)}
+  .found div { display:flex; gap:9px; align-items:flex-start; } .found .ic{color:var(--amber);margin-top:1px}
+  .verdict .big { display:flex; gap:12px; align-items:center; }
+  .verdict .v-ic { width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.07);border:1px solid currentColor; }
+  .rules li::marker { color:var(--amber); font-weight:800; }
+  .foot .ic { color:var(--amber); }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
   .wrap { max-width: 700px; margin: 0 auto; padding: 28px 16px 56px; }
   h1 { font-size: 34px; margin: 6px 0 2px; letter-spacing: .2px; }
   .tag { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
@@ -56,27 +87,27 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Claim Checker</h1>
+  <div class="brand"><span class="brand-tile" data-icon="shield" data-icon-size="30"></span><h1>Claim Checker</h1></div>
   <p class="tag">Before you claim, check what it really costs. A "free" airdrop, whitelist or lending offer can quietly ask for your social account, your wallet's security settings, a signature — or real money. Run the pitch through here first.</p>
   <img class="hero-img" src="banner.png" alt="Claim Checker — a magnifier over a claim, with warning flags">
 
   <div class="card">
-    <h2>1 · Paste the pitch</h2>
+    <div class="step-head"><span class="step-tile" data-icon="clipboard"></span><h2>1 · Paste the pitch</h2></div>
     <p class="hint">Paste the post, message or offer text you were sent. The checker scans it for trap phrases and ticks the matching boxes below — you stay in control and can untick anything.</p>
     <textarea id="pitch" placeholder="Paste the claim / airdrop / whitelist / lending offer text here…"></textarea>
     <div class="row">
-      <button id="btnScan">Scan the text</button>
-      <button class="ghost" id="btnClear">Clear everything</button>
+      <button id="btnScan"><span data-icon="scanText" data-icon-size="18"></span>Scan the text</button>
+      <button class="ghost" id="btnClear"><span data-icon="trash" data-icon-size="18"></span>Clear everything</button>
     </div>
     <div class="found" id="found"></div>
   </div>
 
   <div class="card">
-    <h2>2 · The red-flag checklist</h2>
+    <div class="step-head"><span class="step-tile" data-icon="listCheck"></span><h2>2 · The red-flag checklist</h2></div>
     <p class="hint">Tick everything the offer asks of you or admits about itself. Be honest — ticking a box here costs nothing; missing one out there can.</p>
     <div id="flags"></div>
     <div class="row">
-      <button id="btnVerdict">Get the verdict</button>
+      <button id="btnVerdict"><span data-icon="scale" data-icon-size="18"></span>Get the verdict</button>
     </div>
   </div>
 
@@ -85,12 +116,12 @@
     <p class="why" id="vWhy"></p>
     <div id="vList"></div>
     <div class="row">
-      <button class="ghost" id="btnCopy">Copy this report</button>
+      <button class="ghost" id="btnCopy"><span data-icon="copy" data-icon-size="18"></span><span id="btnCopyLabel">Copy this report</span></button>
     </div>
   </div>
 
   <div class="card">
-    <h2>The golden rules</h2>
+    <div class="step-head"><span class="step-tile" data-icon="book"></span><h2>The golden rules</h2></div>
     <ol class="rules">
       <li><b>A claim that costs money is not free.</b> Gas, mint fees, "activation" payments and minimum buys are a price — decide if the reward is worth it <i>before</i> paying.</li>
       <li><b>Check the official site first.</b> If the product (a lending app, a bonus, a second mint round) is not mentioned on the project's own website or verified channels, treat it as unverified — lookalike bots and apps are a standard phishing pattern.</li>
@@ -101,10 +132,12 @@
     </ol>
   </div>
 
-  <p class="foot">Claim Checker runs entirely in your browser — nothing you paste is uploaded anywhere. It is a checklist, not a guarantee: a clean result means no <i>known</i> traps were found, not that an offer is safe. Always verify on the project's official channels. Built by Bangees, from real claims checked the hard way.</p>
+  <p class="foot"><span data-icon="lock" data-icon-size="15"></span> Claim Checker runs entirely in your browser — nothing you paste is uploaded anywhere. It is a checklist, not a guarantee: a clean result means no <i>known</i> traps were found, not that an offer is safe. Always verify on the project's official channels. Built by Bangees, from real claims checked the hard way.</p>
 </div>
 
+<script src="icons.js"></script>
 <script>
+ClaimIcons.hydrate();
 const FLAGS = [
   // hard stops
   { id:"seed", group:"stop", title:"Asks for a seed phrase, private key or wallet pairing code", means:"This is theft, full stop. No real claim ever needs these.", cost:"your whole wallet" },
@@ -147,13 +180,15 @@ const flagsEl = $("flags");
 const state = {};
 
 function renderFlags() {
-  const groups = [ ["stop","🚫 Hard stops — any one of these ends the conversation"],
-                   ["cost","💸 Costs & gates — what the 'free' claim actually asks for"],
-                   ["token","🪙 Token reality — can you ever sell it?"],
-                   ["trust","🔍 Trust — who is behind it?"] ];
+  const groups = [ ["stop","stop","Hard stops — any one of these ends the conversation"],
+                   ["cost","coins","Costs & gates — what the 'free' claim actually asks for"],
+                   ["token","coin","Token reality — can you ever sell it?"],
+                   ["trust","eye","Trust — who is behind it?"] ];
   flagsEl.innerHTML = "";
-  for (const [g, label] of groups) {
-    const h = document.createElement("h3"); h.textContent = label; flagsEl.appendChild(h);
+  for (const [g, ic, label] of groups) {
+    const h = document.createElement("h3"); h.className = "group-head";
+    h.innerHTML = '<span class="group-tile g-' + g + '">' + ClaimIcons.icon(ic, 17) + '</span><span>' + label + '</span>';
+    flagsEl.appendChild(h);
     for (const f of FLAGS.filter(x => x.group === g)) {
       const lab = document.createElement("label");
       lab.className = "flag" + (g === "stop" ? " stop" : "") + (state[f.id] ? " on" : "");
@@ -176,13 +211,13 @@ $("btnScan").onclick = () => {
       hits++;
       state[rule.flag] = true;
       const d = document.createElement("div");
-      d.innerHTML = `Found: <b>${rule.label}</b> — matched “${m[0].replace(/</g,"&lt;")}”. Ticked below.`;
+      d.innerHTML = ClaimIcons.icon("flag", 17) + `<span>Found: <b>${rule.label}</b> — matched “${m[0].replace(/</g,"&lt;")}”. Ticked below.</span>`;
       found.appendChild(d);
     }
   }
   if (!hits) {
     const d = document.createElement("div");
-    d.innerHTML = "No trap phrases found in that text. Still work through the checklist below — the worst gates are often on the claim page, not in the pitch.";
+    d.innerHTML = ClaimIcons.icon("info", 17) + "<span>No trap phrases found in that text. Still work through the checklist below — the worst gates are often on the claim page, not in the pitch.</span>";
     found.appendChild(d);
   }
   found.style.display = "block";
@@ -203,22 +238,22 @@ $("btnVerdict").onclick = () => {
   const stops = ticked.filter(f => f.group === "stop");
   const others = ticked.filter(f => f.group !== "stop");
   const v = $("verdict");
-  let cls, title, why;
+  let cls, title, why, vIcon;
   if (stops.length) {
-    cls = "red"; title = "🔴 Walk away";
+    cls = "red"; title = "Walk away"; vIcon = "xCircle";
     why = "This offer trips at least one hard stop. No reward is worth a seed phrase, an unlock payment, a guaranteed-returns promise, or an unverified operator.";
   } else if (others.length === 0) {
-    cls = "green"; title = "🟢 No known traps found";
+    cls = "green"; title = "No known traps found"; vIcon = "checkCircle";
     why = "Nothing on the checklist matched. That is a good sign, not a guarantee — still verify the project on its official channels before connecting anything.";
   } else if (others.length <= 3) {
-    cls = "yellow"; title = "🟡 Proceed with caution";
+    cls = "yellow"; title = "Proceed with caution"; vIcon = "alert";
     why = "No hard stops, but this 'free' claim does ask for things. Read each one below and decide if the reward is honestly worth the total cost.";
   } else {
-    cls = "red"; title = "🔴 High risk — likely not worth it";
+    cls = "red"; title = "High risk — likely not worth it"; vIcon = "shieldAlert";
     why = "No single hard stop, but the costs stack up: " + others.length + " separate gates, costs or trust gaps. Stacked small costs are how 'free' claims get expensive.";
   }
   v.className = "verdict " + cls;
-  $("vTitle").textContent = title;
+  $("vTitle").innerHTML = '<span class="v-ic">' + ClaimIcons.icon(vIcon, 26) + '</span><span>' + title + '</span>';
   $("vWhy").textContent = why;
   const costs = ticked.map(f => f.cost);
   let html = "";
@@ -235,12 +270,12 @@ $("btnVerdict").onclick = () => {
 
 $("btnCopy").onclick = async () => {
   if (!lastReport) return;
-  try { await navigator.clipboard.writeText(lastReport); $("btnCopy").textContent = "Copied ✓"; setTimeout(() => $("btnCopy").textContent = "Copy this report", 1600); }
-  catch (e) { $("btnCopy").textContent = "Copy failed — long-press to copy manually"; }
+  try { await navigator.clipboard.writeText(lastReport); $("btnCopyLabel").textContent = "Copied"; setTimeout(() => $("btnCopyLabel").textContent = "Copy this report", 1600); }
+  catch (e) { $("btnCopyLabel").textContent = "Copy failed — long-press to copy manually"; }
 };
 </script>
 
-<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;">More projects by Bangees →</a></nav></footer>
-<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
+<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;"><span data-icon="sparkles" data-icon-size="16"></span> More projects by Bangees <span data-icon="arrow" data-icon-size="16"></span></a></nav></footer>
+<script>ClaimIcons.hydrate(); if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
 </body>
 </html>

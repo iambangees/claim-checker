@@ -11,11 +11,23 @@ A one-page checker for free crypto claims, airdrops, whitelist spots and lending
 - **Verdict** — Walk away (any hard stop, or costs stacking up), Proceed with caution, or No known traps found. The report lists what the "free" claim actually asks for, in plain language, and can be copied to share.
 - **The golden rules** — six rules that would have caught every bad offer this tool was modelled on.
 
-## Honesty notes
+## Limits and privacy
 
-- The scan is keyword matching, not AI judgement — it says so on the page. A clean result means no *known* traps were found, never that an offer is guaranteed safe.
+- The scan is keyword matching, not AI judgement — it says so on the page. A clean result means no *known* traps were found, never that an offer is guaranteed safe. Always verify on the project's official channels.
 - Everything runs in the visitor's browser. Nothing pasted is uploaded anywhere; there is no backend, no tracking, no accounts.
 
 ## Tech
 
 One static page (`site/index.html`) plus a banner drawn with Python/PIL. No build step. Published via GitHub Pages from the `site/` folder.
+
+## Run locally
+
+```bash
+git clone https://github.com/iambangees/claim-checker.git
+cd claim-checker
+python3 -m http.server 8000 --directory site
+```
+
+Then open <http://localhost:8000>.
+
+Built by Bangees.
